@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Task Board</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="taskmanager.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="header-title">
+            <h1>Kanban Board <span id="total-task-counter" class="badge">0</span></h1>
+        </div>
+        <div class="header-controls">
+            <label for="filter-priority">Filter by Priority:</label>
+            <select id="filter-priority">
+                <option value="all">All Priorities</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="board-container">
+        <section id="todo" class="kanban-column">
+            <div class="column-header">
+                <h2>To Do</h2>
+            </div>
+            <ul class="task-list">
+                </ul>
+            <button class="add-task-btn" data-target-column="todo">+ Add Task</button>
+        </section>
+
+        <section id="inprogress" class="kanban-column">
+            <div class="column-header">
+                <h2>In Progress</h2>
+            </div>
+            <ul class="task-list">
+                </ul>
+            <button class="add-task-btn" data-target-column="inprogress">+ Add Task</button>
+        </section>
+
+        <section id="done" class="kanban-column">
+            <div class="column-header">
+                <h2>Done</h2>
+            </div>
+            <ul class="task-list">
+                </ul>
+            <button class="add-task-btn" data-target-column="done">+ Add Task</button>
+        </section>
+    </main>
+
+    <div id="task-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3 id="modal-title">Create New Task</h3>
+            
+            <form id="task-form">
+                <div class="form-group">
+                    <label for="task-title-input">Title</label>
+                    <input type="text" id="task-title-input" placeholder="Enter task title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="task-desc-input">Description</label>
+                    <textarea id="task-desc-input" rows="4" placeholder="Enter task description"></textarea>
+                </div>
+
+                <div class="form-group row">
+                    <div class="half-width">
+                        <label for="task-priority-input">Priority</label>
+                        <select id="task-priority-input">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    
+                    <div class="half-width">
+                        <label for="task-date-input">Due Date</label>
+                        <input type="date" id="task-date-input">
+                    </div>
+                </div>
+
+                <input type="hidden" id="task-column-id">
+
+                <div class="modal-actions">
+                    <button type="button" id="cancel-btn" class="btn-cancel">Cancel</button>
+                    <button type="submit" id="save-btn" class="btn-save">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
